@@ -296,11 +296,11 @@ const App = () => {
     
     // Build copy text dynamically based on available fields
     let text = `Name: ${name}\n\n${doctor}\n`;
-    if (isABCInstitute) text += `Age: ${age}\n`;
+    if (isABCInstitute) text += `Age: ${age} (Aprx)\n`;
     if (serial) text += `SL No: ${serial}\n`;
     if (attendTime) text += `🕝: ${attendTime} (Aprx)\n`;
     text += `📱: ${phone}`;
-    if (isModernInstitute) text += `\nRef By: SNJ`;
+    if (isModernInstitute || isInsaniaInstitute) text += `\nRef By: SNJ`;
     if (shift) text += `\n${shift}`;
 
     const el = document.createElement('textarea');
@@ -326,6 +326,7 @@ const App = () => {
   const currentInst   = INSTITUTES[institute];
   const instKeysInLoc = LOCATION_INSTITUTES[location];
   const isModernInstitute = institute === 'Modern';
+  const isInsaniaInstitute = institute === 'Insania';
   const isABCInstitute    = institute === 'ABC';
 
   // ── Render ───────────────────────────────────────────────────
@@ -437,11 +438,11 @@ const App = () => {
               <div className="output-body">
                 <p>Name: <em>{output.data.name}</em></p>
                 <p>{output.data.doctor}</p>
-                {isABCInstitute && <p>Age: {output.data.age}</p>}
+                {isABCInstitute && <p>Age: {output.data.age} (Aprx)</p>}
                 {output.data.serial && <p>SL No: {output.data.serial}</p>}
                 {output.data.attendTime && <p>🕝 {output.data.attendTime} (Aprx)</p>}
                 <p>📱 {output.data.phone}</p>
-                {isModernInstitute && <p>Ref By: SNJ</p>}
+                {(isModernInstitute || isInsaniaInstitute) && <p>Ref By: SNJ</p>}
                 {output.data.shift && <p>{output.data.shift}</p>}
               </div>
               <div className="output-actions">
